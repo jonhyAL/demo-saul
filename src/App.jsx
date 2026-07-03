@@ -15,9 +15,12 @@ function App() {
   const [calificacionFinal, setCalificacionFinal] = useState(0);
   const [respuestasUser, setRespuestasUser] = useState([]);
 
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const navigateTo = (section) => {
     window.scrollTo(0, 0);
     setCurrentSection(section);
+    setIsMobileMenuOpen(false); // Close menu on navigation
   };
 
   const handleModuloComplete = (moduloId) => {
@@ -89,26 +92,54 @@ function App() {
   };
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-[#F8F7F4]">
-      {/* Sidebar fijo a la izquierda */}
-      <Sidebar 
-        currentSection={currentSection} 
-        navigateTo={navigateTo}
-        modulosCompletados={modulosCompletados}
-        isEvaluacionCompleted={isEvaluacionCompleted}
-      />
+    <div className="flex flex-col min-h-screen bg-[#F5F1F2] text-[#2C254D]">
       
-      {/* Contenido Principal */}
-      <div className="flex-1 flex flex-col min-w-0 md:h-screen md:overflow-y-auto w-full relative">
-        <Header 
-          currentSection={currentSection}
-          modulosCompletados={modulosCompletados}
-          isEvaluacionCompleted={isEvaluacionCompleted}
-        />
+      {/* Botón Menu Móvil Flotante */}
+      <button 
+        className="md:hidden fixed bottom-4 right-4 z-50 bg-[#7B1E3A] hover:bg-[#922B4A] text-white p-4 rounded-full shadow-lg transition-colors"
+        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      >
+        <span className="sr-only">Toggle Menu</span>
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMobileMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+        </svg>
+      </button>
+
+      <div className="flex flex-1 relative overflow-hidden md:p-4">
+        {/* Sidebar Responsive */}
+        <div className={`
+          absolute z-[60] h-full rounded-r-3xl md:h-auto md:rounded-3xl transition-transform duration-300 ease-in-out md:static md:translate-x-0 overflow-hidden
+          ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
+        `}>
+          <Sidebar 
+            currentSection={currentSection} 
+            navigateTo={navigateTo}
+            modulosCompletados={modulosCompletados}
+            isEvaluacionCompleted={isEvaluacionCompleted}
+            onClose={() => setIsMobileMenuOpen(false)}
+          />
+        </div>
         
-        <main className="flex-1 relative">
-          {renderContent()}
-        </main>
+        {/* Overlay en Móvil */}
+        {isMobileMenuOpen && (
+          <div 
+            className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-[55]"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+        )}
+
+        {/* Contenido Principal */}
+        <div className="flex-1 flex flex-col min-w-0 md:h-[calc(100vh-2rem)] md:overflow-y-auto w-full relative">
+          <Header 
+            currentSection={currentSection}
+            modulosCompletados={modulosCompletados}
+            isEvaluacionCompleted={isEvaluacionCompleted}
+          />
+          
+          <main className="flex-1 relative pb-20 md:pb-0">
+            {renderContent()}
+          </main>
+        </div>
       </div>
     </div>
   );

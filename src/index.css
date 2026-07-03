@@ -6,9 +6,9 @@
 
 @layer base {
   body {
-    @apply font-['Inter'] text-[#2C2C2C] bg-[#F8F7F4];
+    @apply font-['Inter'] text-[#2C254D] bg-[#F5F1F2];
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-['Lora'];
+    @apply font-['Lora'] text-[#161427];
   }
 }

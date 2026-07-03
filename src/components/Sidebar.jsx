@@ -1,7 +1,7 @@
 import React from 'react';
 import { Home, BookOpen, BookOpenCheck, CheckCircle2, ShieldCheck } from 'lucide-react';
 
-export default function Sidebar({ currentSection, navigateTo, modulosCompletados, isEvaluacionCompleted }) {
+export default function Sidebar({ currentSection, navigateTo, modulosCompletados, isEvaluacionCompleted, onClose }) {
   
   const navItems = [
     { id: 'portada', titulo: 'Inicio', icon: <Home size={20} /> },
@@ -25,10 +25,10 @@ export default function Sidebar({ currentSection, navigateTo, modulosCompletados
   };
 
   return (
-    <aside className="w-full md:w-[260px] bg-[#2D4A57] text-white flex-shrink-0 md:h-screen md:sticky top-0 overflow-y-auto flex flex-col">
-      <div className="p-6 border-b border-[#1E333D]">
+    <aside className="w-[280px] md:w-[260px] bg-[#161427] border-r border-[#2C254D] text-[#F8F6F7] flex-shrink-0 h-full overflow-y-auto flex flex-col pt-4 md:pt-0 shadow-2xl md:shadow-none">
+      <div className="p-6 border-b border-[#2C254D] flex justify-between items-center bg-[#161427]">
         <div className="flex items-center gap-3 text-white">
-          <BookOpenCheck size={28} className="text-[#A8D5C2]" />
+          <BookOpenCheck size={28} className="text-[#B04A6A]" />
           <span className="font-['Lora'] font-bold text-lg leading-tight uppercase tracking-wide">Formación<br/>Docente</span>
         </div>
       </div>
@@ -45,19 +45,19 @@ export default function Sidebar({ currentSection, navigateTo, modulosCompletados
                   onClick={() => navigateTo(item.id)}
                   className={`w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm transition-colors text-left
                     ${isActive 
-                      ? 'bg-[#3D6B84] text-[#A8D5C2] font-semibold' 
-                      : 'text-gray-300 hover:bg-[#1E333D] hover:text-white'
+                      ? 'bg-[#7B1E3A] text-white font-medium shadow-md' 
+                      : 'text-[#B8B2C8] hover:bg-[#2C254D] hover:text-[#F8F6F7]'
                     }
                   `}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`${isActive ? 'text-[#A8D5C2]' : 'text-gray-400 opacity-70'} flex justify-center`}>
+                    <div className={`${isActive ? 'text-[#F5F1F2]' : 'text-[#B04A6A]'} flex justify-center`}>
                       {item.icon}
                     </div>
                     <span>{item.titulo}</span>
                   </div>
                   {isCompleted && (
-                    <CheckCircle2 size={16} className="text-[#6BAE8E]" />
+                    <CheckCircle2 size={16} className="text-[#3D8B6D]" />
                   )}
                 </button>
               </li>
@@ -66,7 +66,7 @@ export default function Sidebar({ currentSection, navigateTo, modulosCompletados
         </ul>
       </nav>
 
-      <div className="p-6 border-t border-[#1E333D] text-xs text-gray-400 opacity-60">
+      <div className="p-6 border-t border-[#2C254D] text-xs text-[#B8B2C8]/50">
         v1.0.0 SPA React
       </div>
     </aside>
